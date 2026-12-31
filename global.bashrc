@@ -208,10 +208,11 @@ fi
 # ============================================================
 # Disable Claude Code attribution header
 export CLAUDE_CODE_ATTRIBUTION_HEADER=0
-# Add go modules to PATH
-if [ -d '~/go/bin/' ]; then
-    export PATH=$PATH:~/go/bin
-fi
+# Add directories to PATH
+NEW_PATHS=( "$HOME/go/bin" )
+for dir in "${NEW_PATHS[@]}"; do
+    [[ -d "$dir" && :$PATH: != *:"$dir":* ]] &&  export PATH="$PATH:$dir"
+done
 
 
 printf "\nwelcome david\n"
